@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<ruleset name="Jesp SEO Coding Standards">
+    <description>PSR-12 with WordPress security and i18n rules</description>
+
+    <!-- Scan these files -->
+    <file>./src</file>
+    <file>./jesuspended-seo.php</file>
+    <file>./uninstall.php</file>
+
+    <!-- Exclude patterns -->
+    <exclude-pattern>/vendor/*</exclude-pattern>
+    <exclude-pattern>/node_modules/*</exclude-pattern>
+    <exclude-pattern>/assets/*</exclude-pattern>
+    <exclude-pattern>/tests/*</exclude-pattern>
+
+    <!-- Arguments -->
+    <arg name="colors"/>
+    <arg name="extensions" value="php"/>
+    <arg value="sp"/>
+
+    <!-- PSR-12 base -->
+    <rule ref="PSR12"/>
+
+    <!-- WordPress Security -->
+    <rule ref="WordPress.Security"/>
+
+    <!-- WordPress Database -->
+    <rule ref="WordPress.DB.PreparedSQL"/>
+    <rule ref="WordPress.DB.PreparedSQLPlaceholders"/>
+    <rule ref="WordPress.DB.DirectDatabaseQuery"/>
+
+    <!-- WordPress i18n -->
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array">
+                <element value="jesuspended-seo"/>
+            </property>
+        </properties>
+    </rule>
+
+    <!-- WordPress Escaping -->
+    <rule ref="WordPress.Security.EscapeOutput"/>
+
+    <!-- PHP Compatibility -->
+    <config name="testVersion" value="8.0-"/>
+    <rule ref="PHPCompatibilityWP"/>
+</ruleset>
